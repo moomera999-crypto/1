@@ -1,0 +1,310 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated user account profile, 24h trial window, wallet balance, and VIP status.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200,
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "enum": ["member"]
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "preferredMode": {
+          "type": "string",
+          "enum": ["FAST", "STRICT"]
+        },
+        "telegramHandle": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "walletBalanceUsd": {
+          "type": "number",
+          "description": "Approved wallet balance in USD; modifiable only by admins."
+        },
+        "vipPlan": {
+          "type": "string",
+          "enum": ["NONE", "VIP_SILVER", "VIP_GOLD", "VIP_PLATINUM"]
+        },
+        "vipExpiresAtMs": {
+          "type": "number",
+          "description": "VIP expiration epoch ms; modifiable only by admins."
+        },
+        "trialEndsAtMs": {
+          "type": "number",
+          "description": "24-hour free trial end epoch ms set strictly on creation."
+        },
+        "isBanned": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "User subscription tier registration and status.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200,
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+        },
+        "planId": {
+          "type": "string",
+          "enum": ["FREE", "FAST_SCALP", "PRO_INSTITUTIONAL", "VIP_SILVER", "VIP_GOLD", "VIP_PLATINUM"]
+        },
+        "billingCycle": {
+          "type": "string",
+          "enum": ["MONTHLY", "ANNUAL"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["FREE_ACTIVE", "TRIAL_ACTIVE", "PENDING_ACTIVATION", "VIP_ACTIVE", "EXPIRED"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "planId", "billingCycle", "status", "createdAt", "updatedAt"]
+    },
+    "Deposit": {
+      "title": "Deposit",
+      "description": "User deposit request awaiting admin verification and wallet credit.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200,
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+        },
+        "userName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "amountUsd": {
+          "type": "number"
+        },
+        "method": {
+          "type": "string",
+          "enum": ["USDT_TRC20", "USDT_BEP20", "VODAFONE_CASH", "INSTAPAY", "BANK_TRANSFER"]
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 160
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["PENDING", "APPROVED", "REJECTED"]
+        },
+        "adminNote": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "reviewedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "userName", "amountUsd", "method", "reference", "status", "createdAt", "updatedAt"]
+    },
+    "VipRequest": {
+      "title": "VipRequest",
+      "description": "User VIP plan subscription order awaiting admin activation.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200,
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+        },
+        "userName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "planId": {
+          "type": "string",
+          "enum": ["VIP_SILVER", "VIP_GOLD", "VIP_PLATINUM"]
+        },
+        "durationDays": {
+          "type": "number"
+        },
+        "priceUsd": {
+          "type": "number"
+        },
+        "paymentSource": {
+          "type": "string",
+          "enum": ["WALLET_BALANCE", "DIRECT_DEPOSIT"]
+        },
+        "reference": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "status": {
+          "type": "string",
+          "enum": ["PENDING", "APPROVED", "REJECTED"]
+        },
+        "adminNote": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "userName", "planId", "durationDays", "priceUsd", "paymentSource", "status", "createdAt", "updatedAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Global platform deposit methods, trial duration, VIP pricing, and announcement config.",
+      "type": "object",
+      "properties": {
+        "trialHours": { "type": "number" },
+        "usdtTrc20Address": { "type": "string", "maxLength": 120 },
+        "usdtBep20Address": { "type": "string", "maxLength": 120 },
+        "vodafoneCashNumber": { "type": "string", "maxLength": 64 },
+        "instaPayHandle": { "type": "string", "maxLength": 100 },
+        "bankInstructions": { "type": "string", "maxLength": 500 },
+        "announcementAr": { "type": "string", "maxLength": 300 },
+        "maintenanceMode": { "type": "boolean" },
+        "vipSilverMonthlyUsd": { "type": "number" },
+        "vipGoldMonthlyUsd": { "type": "number" },
+        "vipPlatinumMonthlyUsd": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["trialHours", "maintenanceMode", "vipSilverMonthlyUsd", "vipGoldMonthlyUsd", "vipPlatinumMonthlyUsd", "updatedAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Support or partnership inquiry submitted from Contact Us page.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 200, "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$" },
+        "subject": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["NEW", "READ", "RESOLVED"] },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "subject", "message", "status", "createdAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Console-managed administrator role marker document.",
+      "type": "object",
+      "properties": {
+        "granted": { "type": "boolean" }
+      },
+      "required": ["granted"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Private user account profiles keyed by Firebase Auth UID."
+    },
+    "/subscriptions/{userId}": {
+      "schema": { "$ref": "Subscription" },
+      "description": "Per-user subscription plan records keyed by Firebase Auth UID."
+    },
+    "/deposits/{depositId}": {
+      "schema": { "$ref": "Deposit" },
+      "description": "User deposit requests; owners create pending/read own, admins approve/reject."
+    },
+    "/vipRequests/{requestId}": {
+      "schema": { "$ref": "VipRequest" },
+      "description": "VIP plan activation orders; owners create pending/read own, admins approve/reject."
+    },
+    "/siteSettings/{docId}": {
+      "schema": { "$ref": "SiteSettings" },
+      "description": "Platform payment details, VIP pricing, and trial config; readable by signed-in users, writable by admins."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "ContactMessage" },
+      "description": "Contact inquiries; write-only for visitors, read/manage for verified admins."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "AdminMarker" },
+      "description": "Console-managed admin markers; locked from all client SDKs."
+    }
+  }
+}

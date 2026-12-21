@@ -1,0 +1,6 @@
+{
+  "name": "ZecPulse — ZEC/USDT Trading Monitor",
+  "description": "Real-time Zcash (ZEC/USDT) price charts, technical indicator telemetry (RSI, MACD, EMA, ATR), and Telegram trading bot alert feed.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

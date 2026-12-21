@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Tier-1 Global Exchange Palette (Neutral Obsidian + Exchange Gold + Market Up/Down) */
+  --color-slate-50: #FAFAFA;
+  --color-slate-100: #EAECEF;
+  --color-slate-200: #D1D6DD;
+  --color-slate-300: #B7BDC6;
+  --color-slate-400: #929AA5;
+  --color-slate-500: #707A8A;
+  --color-slate-600: #474D57;
+  --color-slate-700: #363C45;
+  --color-slate-800: #2B3139;
+  --color-slate-900: #181A20;
+  --color-slate-950: #0B0E11;
+
+  --color-amber-200: #FDE68A;
+  --color-amber-300: #FCD535;
+  --color-amber-400: #FCD535;
+  --color-amber-500: #F0B90B;
+  --color-amber-600: #D4A106;
+
+  --color-emerald-200: #A7F3D0;
+  --color-emerald-300: #2EE59D;
+  --color-emerald-400: #0ECB81;
+  --color-emerald-500: #0ECB81;
+
+  --color-rose-200: #FECDD3;
+  --color-rose-300: #FF6B81;
+  --color-rose-400: #F6465D;
+  --color-rose-500: #F6465D;
+
+  --color-sky-300: #60A5FA;
+  --color-sky-400: #3B82F6;
+  --color-sky-500: #2563EB;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #0B0E11;
+    color: #EAECEF;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    opacity: 0.35;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #F0B90B;
+    outline-offset: 2px;
+  }
+}
+
+/* Exchange subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0E11;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2B3139;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #474D57;
+}
+
+@keyframes dispatchGlowEmerald {
+  0%, 100% {
+    border-color: rgba(14, 203, 129, 0.45);
+    box-shadow: 0 0 0 1px rgba(14, 203, 129, 0.25), 0 0 16px rgba(14, 203, 129, 0.14);
+  }
+  50% {
+    border-color: rgba(46, 229, 157, 0.95);
+    box-shadow: 0 0 0 1px rgba(46, 229, 157, 0.55), 0 0 28px rgba(14, 203, 129, 0.35);
+  }
+}
+
+@keyframes dispatchGlowRose {
+  0%, 100% {
+    border-color: rgba(246, 70, 93, 0.45);
+    box-shadow: 0 0 0 1px rgba(246, 70, 93, 0.25), 0 0 16px rgba(246, 70, 93, 0.14);
+  }
+  50% {
+    border-color: rgba(255, 107, 129, 0.95);
+    box-shadow: 0 0 0 1px rgba(255, 107, 129, 0.55), 0 0 28px rgba(246, 70, 93, 0.35);
+  }
+}
+
+@keyframes gateGlowPulse {
+  0%, 100% {
+    box-shadow: 0 0 6px rgba(14, 203, 129, 0.35), 0 0 0 1px rgba(14, 203, 129, 0.4);
+    background-color: rgba(14, 203, 129, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 18px rgba(46, 229, 157, 0.7), 0 0 0 1px rgba(46, 229, 157, 0.85);
+    background-color: rgba(14, 203, 129, 0.22);
+  }
+}
+
+.dispatch-glow-card-emerald {
+  animation: dispatchGlowEmerald 1.6s ease-in-out infinite;
+}
+
+.dispatch-glow-card-rose {
+  animation: dispatchGlowRose 1.6s ease-in-out infinite;
+}
+
+.dispatch-glow-gate {
+  animation: gateGlowPulse 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

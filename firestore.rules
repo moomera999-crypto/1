@@ -1,0 +1,455 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -----------------------------------------------------------------------
+    // Shared Hardened Primitives
+    // -----------------------------------------------------------------------
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidEmail(email) {
+      return email is string
+        && email.size() >= 3
+        && email.size() <= 200
+        && email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$');
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && (
+          (
+            request.auth.token.email == 'moomera999@gmail.com'
+            && request.auth.token.email_verified == true
+          )
+          || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        );
+    }
+
+    // -----------------------------------------------------------------------
+    // Validation Blueprints
+    // -----------------------------------------------------------------------
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'uid',
+          'email',
+          'displayName',
+          'role',
+          'photoURL',
+          'preferredMode',
+          'telegramHandle',
+          'walletBalanceUsd',
+          'vipPlan',
+          'vipExpiresAtMs',
+          'trialEndsAtMs',
+          'isBanned',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.uid is string
+        && data.uid == userId
+        && isValidId(data.uid)
+        && isValidEmail(data.email)
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 100
+        && data.role == 'member'
+        && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 500))
+        && (!('preferredMode' in data) || data.preferredMode in ['FAST', 'STRICT'])
+        && (!('telegramHandle' in data) || (data.telegramHandle is string && data.telegramHandle.size() <= 64))
+        && (!('walletBalanceUsd' in data) || (data.walletBalanceUsd is number && data.walletBalanceUsd >= 0 && data.walletBalanceUsd <= 1000000))
+        && (!('vipPlan' in data) || data.vipPlan in ['NONE', 'VIP_SILVER', 'VIP_GOLD', 'VIP_PLATINUM'])
+        && (!('vipExpiresAtMs' in data) || (data.vipExpiresAtMs is number && data.vipExpiresAtMs >= 0))
+        && (!('trialEndsAtMs' in data) || (data.trialEndsAtMs is number && data.trialEndsAtMs >= 0))
+        && (!('isBanned' in data) || data.isBanned is bool)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSubscription(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'planId', 'billingCycle', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'uid',
+          'email',
+          'planId',
+          'billingCycle',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.uid is string
+        && data.uid == userId
+        && isValidId(data.uid)
+        && isValidEmail(data.email)
+        && data.planId in ['FREE', 'FAST_SCALP', 'PRO_INSTITUTIONAL', 'VIP_SILVER', 'VIP_GOLD', 'VIP_PLATINUM']
+        && data.billingCycle in ['MONTHLY', 'ANNUAL']
+        && data.status in ['FREE_ACTIVE', 'TRIAL_ACTIVE', 'PENDING_ACTIVATION', 'VIP_ACTIVE', 'EXPIRED']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDeposit(data) {
+      return data.keys().hasAll(['uid', 'email', 'userName', 'amountUsd', 'method', 'reference', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'uid',
+          'email',
+          'userName',
+          'amountUsd',
+          'method',
+          'reference',
+          'notes',
+          'status',
+          'adminNote',
+          'createdAt',
+          'updatedAt',
+          'reviewedAt'
+        ])
+        && data.uid is string
+        && isValidId(data.uid)
+        && isValidEmail(data.email)
+        && data.userName is string
+        && data.userName.size() >= 1
+        && data.userName.size() <= 100
+        && data.amountUsd is number
+        && data.amountUsd >= 1
+        && data.amountUsd <= 100000
+        && data.method in ['USDT_TRC20', 'USDT_BEP20', 'VODAFONE_CASH', 'INSTAPAY', 'BANK_TRANSFER']
+        && data.reference is string
+        && data.reference.size() >= 4
+        && data.reference.size() <= 160
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 500))
+        && (!('adminNote' in data) || (data.adminNote is string && data.adminNote.size() <= 400))
+        && data.status in ['PENDING', 'APPROVED', 'REJECTED']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && (!('reviewedAt' in data) || data.reviewedAt is timestamp);
+    }
+
+    function isValidVipRequest(data) {
+      return data.keys().hasAll(['uid', 'email', 'userName', 'planId', 'durationDays', 'priceUsd', 'paymentSource', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'uid',
+          'email',
+          'userName',
+          'planId',
+          'durationDays',
+          'priceUsd',
+          'paymentSource',
+          'reference',
+          'status',
+          'adminNote',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.uid is string
+        && isValidId(data.uid)
+        && isValidEmail(data.email)
+        && data.userName is string
+        && data.userName.size() >= 1
+        && data.userName.size() <= 100
+        && data.planId in ['VIP_SILVER', 'VIP_GOLD', 'VIP_PLATINUM']
+        && data.durationDays is number
+        && data.durationDays in [30, 90, 365]
+        && data.priceUsd is number
+        && data.priceUsd >= 1
+        && data.priceUsd <= 10000
+        && data.paymentSource in ['WALLET_BALANCE', 'DIRECT_DEPOSIT']
+        && (!('reference' in data) || (data.reference is string && data.reference.size() <= 160))
+        && (!('adminNote' in data) || (data.adminNote is string && data.adminNote.size() <= 400))
+        && data.status in ['PENDING', 'APPROVED', 'REJECTED']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSiteSettings(data) {
+      return data.keys().hasAll([
+        'trialHours',
+        'maintenanceMode',
+        'vipSilverMonthlyUsd',
+        'vipGoldMonthlyUsd',
+        'vipPlatinumMonthlyUsd',
+        'updatedAt'
+      ])
+        && data.keys().hasOnly([
+          'trialHours',
+          'usdtTrc20Address',
+          'usdtBep20Address',
+          'vodafoneCashNumber',
+          'instaPayHandle',
+          'bankInstructions',
+          'announcementAr',
+          'maintenanceMode',
+          'vipSilverMonthlyUsd',
+          'vipGoldMonthlyUsd',
+          'vipPlatinumMonthlyUsd',
+          'updatedAt'
+        ])
+        && data.trialHours is number
+        && data.trialHours >= 1
+        && data.trialHours <= 168
+        && (!('usdtTrc20Address' in data) || (data.usdtTrc20Address is string && data.usdtTrc20Address.size() <= 120))
+        && (!('usdtBep20Address' in data) || (data.usdtBep20Address is string && data.usdtBep20Address.size() <= 120))
+        && (!('vodafoneCashNumber' in data) || (data.vodafoneCashNumber is string && data.vodafoneCashNumber.size() <= 64))
+        && (!('instaPayHandle' in data) || (data.instaPayHandle is string && data.instaPayHandle.size() <= 100))
+        && (!('bankInstructions' in data) || (data.bankInstructions is string && data.bankInstructions.size() <= 500))
+        && (!('announcementAr' in data) || (data.announcementAr is string && data.announcementAr.size() <= 300))
+        && data.maintenanceMode is bool
+        && data.vipSilverMonthlyUsd is number && data.vipSilverMonthlyUsd >= 1 && data.vipSilverMonthlyUsd <= 10000
+        && data.vipGoldMonthlyUsd is number && data.vipGoldMonthlyUsd >= 1 && data.vipGoldMonthlyUsd <= 10000
+        && data.vipPlatinumMonthlyUsd is number && data.vipPlatinumMonthlyUsd >= 1 && data.vipPlatinumMonthlyUsd <= 10000
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidContactMessage(data) {
+      return data.keys().hasAll(['name', 'email', 'subject', 'message', 'status', 'createdAt'])
+        && data.keys().hasOnly(['name', 'email', 'subject', 'message', 'status', 'uid', 'createdAt'])
+        && data.name is string
+        && data.name.size() >= 2
+        && data.name.size() <= 100
+        && isValidEmail(data.email)
+        && data.subject is string
+        && data.subject.size() >= 3
+        && data.subject.size() <= 140
+        && data.message is string
+        && data.message.size() >= 10
+        && data.message.size() <= 2000
+        && data.status in ['NEW', 'READ', 'RESOLVED']
+        && (
+          !('uid' in data)
+          || (isSignedIn() && data.uid is string && data.uid == request.auth.uid && isValidId(data.uid))
+        )
+        && data.createdAt is timestamp;
+    }
+
+    // -----------------------------------------------------------------------
+    // /users/{userId} — Private Profile (wallet/VIP/trial locked to Admin)
+    // -----------------------------------------------------------------------
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isSignedIn()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().email == request.auth.token.email
+        && (!('walletBalanceUsd' in incoming()) || incoming().walletBalanceUsd == 0)
+        && (!('vipPlan' in incoming()) || incoming().vipPlan == 'NONE')
+        && (!('vipExpiresAtMs' in incoming()) || incoming().vipExpiresAtMs == 0)
+        && (!('isBanned' in incoming()) || incoming().isBanned == false)
+        && (
+          !('trialEndsAtMs' in incoming())
+          || (
+            incoming().trialEndsAtMs >= request.time.toMillis() + 82800000
+            && incoming().trialEndsAtMs <= request.time.toMillis() + 90000000
+          )
+        )
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isSignedIn()
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin()
+          || (
+            isOwner(userId)
+            && incoming().role == existing().role
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'displayName',
+              'photoURL',
+              'preferredMode',
+              'telegramHandle',
+              'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // -----------------------------------------------------------------------
+    // /subscriptions/{userId} — Plan Registration (VIP_ACTIVE locked to Admin)
+    // -----------------------------------------------------------------------
+    match /subscriptions/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isSignedIn()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidSubscription(incoming(), userId)
+        && incoming().email == request.auth.token.email
+        && incoming().status in ['FREE_ACTIVE', 'TRIAL_ACTIVE', 'PENDING_ACTIVATION']
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isSignedIn()
+        && isValidId(userId)
+        && isValidSubscription(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin()
+          || (
+            isOwner(userId)
+            && incoming().status in ['FREE_ACTIVE', 'TRIAL_ACTIVE', 'PENDING_ACTIVATION']
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'planId',
+              'billingCycle',
+              'status',
+              'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // -----------------------------------------------------------------------
+    // /deposits/{depositId} — Deposit Requests (owners create PENDING only)
+    // -----------------------------------------------------------------------
+    match /deposits/{depositId} {
+      allow get: if isValidId(depositId) && (isAdmin() || (isSignedIn() && existing().uid == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+
+      allow create: if isSignedIn()
+        && isValidId(depositId)
+        && isValidDeposit(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().email == request.auth.token.email
+        && incoming().status == 'PENDING'
+        && !('adminNote' in incoming())
+        && !('reviewedAt' in incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isAdmin()
+        && isValidId(depositId)
+        && isValidDeposit(incoming())
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().amountUsd == existing().amountUsd
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'status',
+          'adminNote',
+          'reviewedAt',
+          'updatedAt'
+        ]);
+
+      allow delete: if isValidId(depositId) && isAdmin();
+    }
+
+    // -----------------------------------------------------------------------
+    // /vipRequests/{requestId} — VIP Subscription Orders
+    // -----------------------------------------------------------------------
+    match /vipRequests/{requestId} {
+      allow get: if isValidId(requestId) && (isAdmin() || (isSignedIn() && existing().uid == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+
+      allow create: if isSignedIn()
+        && isValidId(requestId)
+        && isValidVipRequest(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().email == request.auth.token.email
+        && incoming().status == 'PENDING'
+        && !('adminNote' in incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isAdmin()
+        && isValidId(requestId)
+        && isValidVipRequest(incoming())
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().planId == existing().planId
+        && incoming().durationDays == existing().durationDays
+        && incoming().priceUsd == existing().priceUsd
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'status',
+          'adminNote',
+          'updatedAt'
+        ]);
+
+      allow delete: if isValidId(requestId) && isAdmin();
+    }
+
+    // -----------------------------------------------------------------------
+    // /siteSettings/{docId} — Platform config (signed-in read, Admin write)
+    // -----------------------------------------------------------------------
+    match /siteSettings/{docId} {
+      allow get: if isValidId(docId) && docId == 'config' && isSignedIn();
+      allow list: if false;
+
+      allow create, update: if isAdmin()
+        && docId == 'config'
+        && isValidSiteSettings(incoming())
+        && incoming().updatedAt == request.time;
+
+      allow delete: if false;
+    }
+
+    // -----------------------------------------------------------------------
+    // /contactMessages/{messageId} — Write-only inquiries (Admin reads/triage)
+    // -----------------------------------------------------------------------
+    match /contactMessages/{messageId} {
+      allow get: if isValidId(messageId) && isAdmin();
+      allow list: if isAdmin();
+
+      allow create: if isValidId(messageId)
+        && isValidContactMessage(incoming())
+        && incoming().status == 'NEW'
+        && incoming().createdAt == request.time;
+
+      allow update: if isAdmin()
+        && isValidId(messageId)
+        && isValidContactMessage(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+
+      allow delete: if isValidId(messageId) && isAdmin();
+    }
+
+    // -----------------------------------------------------------------------
+    // /admins/{userId} — Console-managed only (locked to all client SDKs)
+    // -----------------------------------------------------------------------
+    match /admins/{userId} {
+      allow read, write: if false;
+    }
+  }
+}

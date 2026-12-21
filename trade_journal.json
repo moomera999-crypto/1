@@ -1,0 +1,1739 @@
+{
+  "open_trades": [],
+  "closed_trades": [],
+  "alerts": [],
+  "plan_versions": [
+    {
+      "id": "plan-v24-1797805627108",
+      "version": 24,
+      "market": "FUTURES",
+      "direction": "SHORT",
+      "opportunityState": "EXPIRED",
+      "entryZone": {
+        "low": 671.6,
+        "high": 674.5,
+        "optimal": 673.05,
+        "structureBasis": "منطقة Order Block بيعية (21:15)",
+        "distancePct": 0.91
+      },
+      "stopLoss": {
+        "price": 686.47,
+        "invalidationLevel": 684,
+        "atrBuffer": 2.47,
+        "distancePct": 1.99,
+        "basis": "أعلى قمة الهيكل ($684.00) + 0.45 ATR"
+      },
+      "targets": {
+        "tp1": 593.6,
+        "tp2": 638.16,
+        "tp3": 593.6,
+        "tp1Basis": "منطقة سيولة / دعم تالي",
+        "tp2Basis": "مستوى هيكلي أدنى / EQL",
+        "tp3Basis": "هدف ممتد 3.8R"
+      },
+      "riskReward": {
+        "rawRrTp1": 5.92,
+        "rawRrTp2": 2.6,
+        "rawRrTp3": 5.92,
+        "netRrTp1": 5.83,
+        "netRrTp2": 2.51,
+        "estimatedFeePct": 0.1,
+        "fundingCostPct": -0.02,
+        "slippageBufferPct": 0.08,
+        "acceptable": true
+      },
+      "invalidationConditions": [
+        {
+          "label": "كسر مستوى إبطال الهيكل ($684.00)",
+          "triggered": false,
+          "detail": "إغلاق أعلى $684.00 يلغي فرضية المقاومة الهيكلية."
+        },
+        {
+          "label": "فشل تأكيد الاختراق (Fake Breakout)",
+          "triggered": false,
+          "detail": "مراقبة ثبات الإغلاق خارج مستوى السيولة."
+        },
+        {
+          "label": "تدهور تدفق السيولة (CVD & Whales)",
+          "triggered": false,
+          "detail": "التدفق لا يعاكس السيناريو حالياً."
+        },
+        {
+          "label": "تقادم الخطة أو توسع التقلب المفرط",
+          "triggered": true,
+          "detail": "صلاحية الخطة 90 دقيقة ما لم تتفعل عند منطقة الدخول."
+        }
+      ],
+      "tradeManagementRules": [
+        "تحقيق TP1 ($593.60): إغلاق 40% من المركز ونقل وقف الخسارة إلى نقطة الدخول (Breakeven).",
+        "تجاوز +2.0R: تفعيل قفل الربح المتحرك (+0.5R) وحماية المركز نحو TP2 ($638.16).",
+        "ضعف الزخم (هبوط ADX < 20 أو انعكاس Spot CVD): تقليص المخاطرة قبل الوصول للوقف.",
+        "خروج تحليلي مبكر فوراً عند تحقق أي من شروط الإبطال الهيكلية أعلاه."
+      ],
+      "manualDecisionNotice": "خطة تحليلية فقط — لا يتم إرسال أي أوامر تنفيذ تلقائية للمنصة وتحتاج قراراً يدوياً.",
+      "versionReason": "تحوّل الحالة: WATCH → EXPIRED",
+      "createdAt": "2026-12-20T22:27:09.283Z",
+      "expiresAt": "2026-12-20T23:57:09.283Z"
+    },
+    {
+      "id": "plan-v23-1797612133530",
+      "version": 23,
+      "market": "FUTURES",
+      "direction": "SHORT",
+      "opportunityState": "WATCH",
+      "entryZone": {
+        "low": 667.84,
+        "high": 671.02,
+        "optimal": 669.43,
+        "structureBasis": "منطقة رفض هيكلي قرب VWAP / مقاومة 15m",
+        "distancePct": 0.08
+      },
+      "stopLoss": {
+        "price": 675.58,
+        "invalidationLevel": 672.4,
+        "atrBuffer": 3.18,
+        "distancePct": 0.92,
+        "basis": "أعلى قمة الهيكل ($672.40) + 0.45 ATR"
+      },
+      "targets": {
+        "tp1": 656,
+        "tp2": 643.8,
+        "tp3": 636.55,
+        "tp1Basis": "منطقة سيولة / دعم تالي",
+        "tp2Basis": "مستوى هيكلي أدنى / EQL",
+        "tp3Basis": "منطقة طلب كبرى (4H/1D)"
+      },
+      "riskReward": {
+        "rawRrTp1": 2.18,
+        "rawRrTp2": 4.17,
+        "rawRrTp3": 5.35,
+        "netRrTp1": 1.98,
+        "netRrTp2": 3.97,
+        "estimatedFeePct": 0.1,
+        "fundingCostPct": -0.02,
+        "slippageBufferPct": 0.08,
+        "acceptable": true
+      },
+      "invalidationConditions": [
+        {
+          "label": "كسر مستوى إبطال الهيكل ($672.40)",
+          "triggered": false,
+          "detail": "إغلاق أعلى $672.40 يلغي فرضية المقاومة الهيكلية."
+        },
+        {
+          "label": "فشل تأكيد الاختراق (Fake Breakout)",
+          "triggered": false,
+          "detail": "مراقبة ثبات الإغلاق خارج مستوى السيولة."
+        },
+        {
+          "label": "تدهور تدفق السيولة (CVD & Whales)",
+          "triggered": false,
+          "detail": "التدفق لا يعاكس السيناريو حالياً."
+        },
+        {
+          "label": "تقادم الخطة أو توسع التقلب المفرط",
+          "triggered": false,
+          "detail": "صلاحية الخطة 90 دقيقة ما لم تتفعل عند منطقة الدخول."
+        }
+      ],
+      "tradeManagementRules": [
+        "تحقيق TP1 ($656.00): إغلاق 40% من المركز ونقل وقف الخسارة إلى نقطة الدخول (Breakeven).",
+        "تجاوز +2.0R: تفعيل قفل الربح المتحرك (+0.5R) وحماية المركز نحو TP2 ($643.80).",
+        "ضعف الزخم (هبوط ADX < 20 أو انعكاس Spot CVD): تقليص المخاطرة قبل الوصول للوقف.",
+        "خروج تحليلي مبكر فوراً عند تحقق أي من شروط الإبطال الهيكلية أعلاه."
+      ],
+      "manualDecisionNotice": "خطة تحليلية فقط — لا يتم إرسال أي أوامر تنفيذ تلقائية للمنصة وتحتاج قراراً يدوياً.",
+      "versionReason": "تحوّل الحالة: BLOCKED → WATCH",
+      "createdAt": "2026-12-18T16:42:15.211Z",
+      "expiresAt": "2026-12-18T18:12:15.211Z"
+    },
+    {
+      "id": "plan-v22-1797612074130",
+      "version": 22,
+      "market": "FUTURES",
+      "direction": "SHORT",
+      "opportunityState": "BLOCKED",
+      "entryZone": {
+        "low": 665.74,
+        "high": 668.92,
+        "optimal": 667.33,
+        "structureBasis": "منطقة رفض هيكلي قرب VWAP / مقاومة 15m",
+        "distancePct": 0.08
+      },
+      "stopLoss": {
+        "price": 675.58,
+        "invalidationLevel": 672.4,
+        "atrBuffer": 3.18,
+        "distancePct": 1.24,
+        "basis": "أعلى قمة الهيكل ($672.40) + 0.45 ATR"
+      },
+      "targets": {
+        "tp1": 656,
+        "tp2": 643.8,
+        "tp3": 636.55,
+        "tp1Basis": "منطقة سيولة / دعم تالي",
+        "tp2Basis": "مستوى هيكلي أدنى / EQL",
+        "tp3Basis": "منطقة طلب كبرى (4H/1D)"
+      },
+      "riskReward": {
+        "rawRrTp1": 1.37,
+        "rawRrTp2": 2.85,
+        "rawRrTp3": 3.73,
+        "netRrTp1": 1.22,
+        "netRrTp2": 2.7,
+        "estimatedFeePct": 0.1,
+        "fundingCostPct": -0.02,
+        "slippageBufferPct": 0.08,
+        "acceptable": false
+      },
+      "invalidationConditions": [
+        {
+          "label": "كسر مستوى إبطال الهيكل ($672.40)",
+          "triggered": false,
+          "detail": "إغلاق أعلى $672.40 يلغي فرضية المقاومة الهيكلية."
+        },
+        {
+          "label": "فشل تأكيد الاختراق (Fake Breakout)",
+          "triggered": false,
+          "detail": "مراقبة ثبات الإغلاق خارج مستوى السيولة."
+        },
+        {
+          "label": "تدهور تدفق السيولة (CVD & Whales)",
+          "triggered": false,
+          "detail": "التدفق لا يعاكس السيناريو حالياً."
+        },
+        {
+          "label": "تقادم الخطة أو توسع التقلب المفرط",
+          "triggered": false,
+          "detail": "صلاحية الخطة 90 دقيقة ما لم تتفعل عند منطقة الدخول."
+        }
+      ],
+      "tradeManagementRules": [
+        "تحقيق TP1 ($656.00): إغلاق 40% من المركز ونقل وقف الخسارة إلى نقطة الدخول (Breakeven).",
+        "تجاوز +2.0R: تفعيل قفل الربح المتحرك (+0.5R) وحماية المركز نحو TP2 ($643.80).",
+        "ضعف الزخم (هبوط ADX < 20 أو انعكاس Spot CVD): تقليص المخاطرة قبل الوصول للوقف.",
+        "خروج تحليلي مبكر فوراً عند تحقق أي من شروط الإبطال الهيكلية أعلاه."
+      ],
+      "manualDecisionNotice": "خطة تحليلية فقط — لا يتم إرسال أي أوامر تنفيذ تلقائية للمنصة وتحتاج قراراً يدوياً.",
+      "versionReason": "تحوّل الحالة: INVALIDATED → BLOCKED",
+      "createdAt": "2026-12-18T16:41:14.852Z",
+      "expiresAt": "2026-12-18T18:11:14.852Z"
+    },
+    {
+      "id": "plan-v21-1797612073333",
+      "version": 21,
+      "market": "FUTURES",
+      "direction": "SHORT",
+      "opportunityState": "INVALIDATED",
+      "entryZone": {
+        "low": 665.54,
+        "high": 668.72,
+        "optimal": 667.13,
+        "structureBasis": "منطقة رفض هيكلي قرب VWAP / مقاومة 15m",
+        "distancePct": 0.08
+      },
+      "stopLoss": {
+        "price": 675.58,
+        "invalidationLevel": 672.4,
+        "atrBuffer": 3.18,
+        "distancePct": 1.27,
+        "basis": "أعلى قمة الهيكل ($672.40) + 0.45 ATR"
+      },
+      "targets": {
+        "tp1": 656,
+        "tp2": 643.8,
+        "tp3": 636.55,
+        "tp1Basis": "منطقة سيولة / دعم تالي",
+        "tp2Basis": "مستوى هيكلي أدنى / EQL",
+        "tp3Basis": "منطقة طلب كبرى (4H/1D)"
+      },
+      "riskReward": {
+        "rawRrTp1": 1.32,
+        "rawRrTp2": 2.76,
+        "rawRrTp3": 3.62,
+        "netRrTp1": 1.18,
+        "netRrTp2": 2.62,
+        "estimatedFeePct": 0.1,
+        "fundingCostPct": -0.02,
+        "slippageBufferPct": 0.08,
+        "acceptable": false
+      },
+      "invalidationConditions": [
+        {
+          "label": "كسر مستوى إبطال الهيكل ($672.40)",
+          "triggered": false,
+          "detail": "إغلاق أعلى $672.40 يلغي فرضية المقاومة الهيكلية."
+        },
+        {
+          "label": "فشل تأكيد الاختراق (Fake Breakout)",
+          "triggered": false,
+          "detail": "مراقبة ثبات الإغلاق خارج مستوى السيولة."
+        },
+        {
+          "label": "تدهور تدفق السيولة (CVD & Whales)",
+          "triggered": false,
+          "detail": "التدفق لا يعاكس السيناريو حالياً."
+        },
+        {
+          "label": "تقادم الخطة أو توسع التقلب المفرط",
+          "triggered": false,
+          "detail": "صلاحية الخطة 90 دقيقة ما لم تتفعل عند منطقة الدخول."
+        }
+      ],
+      "tradeManagementRules": [
+        "تحقيق TP1 ($656.00): إغلاق 40% من المركز ونقل وقف الخسارة إلى نقطة الدخول (Breakeven).",
+        "تجاوز +2.0R: تفعيل قفل الربح المتحرك (+0.5R) وحماية المركز نحو TP2 ($643.80).",
+        "ضعف الزخم (هبوط ADX < 20 أو انعكاس Spot CVD): تقليص المخاطرة قبل الوصول للوقف.",
+        "خروج تحليلي مبكر فوراً عند تحقق أي من شروط الإبطال الهيكلية أعلاه."
+      ],
+      "manualDecisionNotice": "خطة تحليلية فقط — لا يتم إرسال أي أوامر تنفيذ تلقائية للمنصة وتحتاج قراراً يدوياً.",
+      "versionReason": "تحوّل الحالة: DEVELOPING → INVALIDATED",
+      "createdAt": "2026-12-18T16:41:14.850Z",
+      "expiresAt": "2026-12-18T18:11:14.850Z"
+    },
+    {
+      "id": "plan-v20-1797593871685",
+      "version": 20,
+      "market": "FUTURES",
+      "direction": "SHORT",
+      "opportunityState": "DEVELOPING",
+      "entryZone": {
+        "low": 644.2,
+        "high": 645.7,
+        "optimal": 644.95,
+        "structureBasis": "منطقة فجوة قيمة عادلة FVG بيعية (08:00)",
+        "distancePct": 0.43
+      },
+      "stopLoss": {
+        "price": 653.75,
+        "invalidationLevel": 652.3,
+        "atrBuffer": 1.45,
+        "distancePct": 1.36,
+        "basis": "أعلى قمة الهيكل ($652.30) + 0.45 ATR"
+      },
+      "targets": {
+        "tp1": 593.6,
+        "tp2": 622.07,
+        "tp3": 593.6,
+        "tp1Basis": "منطقة سيولة / دعم تالي",
+        "tp2Basis": "مستوى هيكلي أدنى / EQL",
+        "tp3Basis": "منطقة طلب كبرى (4H/1D)"
+      },
+      "riskReward": {
+        "rawRrTp1": 5.84,
+        "rawRrTp2": 2.6,
+        "rawRrTp3": 5.84,
+        "netRrTp1": 5.71,
+        "netRrTp2": 2.47,
+        "estimatedFeePct": 0.1,
+        "fundingCostPct": -0.02,
+        "slippageBufferPct": 0.08,
+        "acceptable": true
+      },
+      "invalidationConditions": [
+        {
+          "label": "كسر مستوى إبطال الهيكل ($652.30)",
+          "triggered": false,
+          "detail": "إغلاق أعلى $652.30 يلغي فرضية المقاومة الهيكلية."
+        },
+        {
+          "label": "فشل تأكيد الاختراق (Fake Breakout)",
+          "triggered": false,
+          "detail": "مراقبة ثبات الإغلاق خارج مستوى السيولة."
+        },
+        {
+          "label": "تدهور تدفق السيولة (CVD & Whales)",
+          "triggered": false,
+          "detail": "التدفق لا يعاكس السيناريو حالياً."
+        },
+        {
+          "label": "تقادم الخطة أو توسع التقلب المفرط",
+          "triggered": false,
+          "detail": "صلاحية الخطة 90 دقيقة ما لم تتفعل عند منطقة الدخول."
+        }
+      ],
+      "tradeManagementRules": [
+        "تحقيق TP1 ($593.60): إغلاق 40% من المركز ونقل وقف الخسارة إلى نقطة الدخول (Breakeven).",
+        "تجاوز +2.0R: تفعيل قفل الربح المتحرك (+0.5R) وحماية المركز نحو TP2 ($622.07).",
+        "ضعف الزخم (هبوط ADX < 20 أو انعكاس Spot CVD): تقليص المخاطرة قبل الوصول للوقف.",
+        "خروج تحليلي مبكر فوراً عند تحقق أي من شروط الإبطال الهيكلية أعلاه."
+      ],
+      "manualDecisionNotice": "خطة تحليلية فقط — لا يتم إرسال أي أوامر تنفيذ تلقائية للمنصة وتحتاج قراراً يدوياً.",
+      "versionReason": "تحوّل الحالة: WATCH → DEVELOPING",
+      "createdAt": "2026-12-18T11:37:53.227Z",
+      "expiresAt": "2026-12-18T13:07:53.227Z"
+    },
+    {
+      "id": "plan-v19-1797593811681",
+      "version": 19,
+      "market": "FUTURES",
+      "direction": "SHORT",
+      "opportunityState": "WATCH",
+      "entryZone": {
+        "low": 644.2,
+        "high": 645.7,
+        "optimal": 644.95,
+        "structureBasis": "منطقة فجوة قيمة عادلة FVG بيعية (08:00)",
+        "distancePct": 0.41
+      },
+      "stopLoss": {
+        "price": 653.75,
+        "invalidationLevel": 652.3,
+        "atrBuffer": 1.45,
+        "distancePct": 1.36,
+        "basis": "أعلى قمة الهيكل ($652.30) + 0.45 ATR"
+      },
+      "targets": {
+        "tp1": 593.6,
+        "tp2": 622.07,
+        "tp3": 593.6,
+        "tp1Basis": "منطقة سيولة / دعم تالي",
+        "tp2Basis": "مستوى هيكلي أدنى / EQL",
+        "tp3Basis": "منطقة طلب كبرى (4H/1D)"
+      },
+      "riskReward": {
+        "rawRrTp1": 5.84,
+        "rawRrTp2": 2.6,
+        "rawRrTp3": 5.84,
+        "netRrTp1": 5.71,
+        "netRrTp2": 2.47,
+        "estimatedFeePct": 0.1,
+        "fundingCostPct": -0.02,
+        "slippageBufferPct": 0.08,
+        "acceptable": true
+      },
+      "invalidationConditions": [
+        {
+          "label": "كسر مستوى إبطال الهيكل ($652.30)",
+          "triggered": false,
+          "detail": "إغلاق أعلى $652.30 يلغي فرضية المقاومة الهيكلية."
+        },
+        {
+          "label": "فشل تأكيد الاختراق (Fake Breakout)",
+          "triggered": false,
+          "detail": "مراقبة ثبات الإغلاق خارج مستوى السيولة."
+        },
+        {
+          "label": "تدهور تدفق السيولة (CVD & Whales)",
+          "triggered": false,
+          "detail": "التدفق لا يعاكس السيناريو حالياً."
+        },
+        {
+          "label": "تقادم الخطة أو توسع التقلب المفرط",
+          "triggered": false,
+          "detail": "صلاحية الخطة 90 دقيقة ما لم تتفعل عند منطقة الدخول."
+        }
+      ],
+      "tradeManagementRules": [
+        "تحقيق TP1 ($593.60): إغلاق 40% من المركز ونقل وقف الخسارة إلى نقطة الدخول (Breakeven).",
+        "تجاوز +2.0R: تفعيل قفل الربح المتحرك (+0.5R) وحماية المركز نحو TP2 ($622.07).",
+        "ضعف الزخم (هبوط ADX < 20 أو انعكاس Spot CVD): تقليص المخاطرة قبل الوصول للوقف.",
+        "خروج تحليلي مبكر فوراً عند تحقق أي من شروط الإبطال الهيكلية أعلاه."
+      ],
+      "manualDecisionNotice": "خطة تحليلية فقط — لا يتم إرسال أي أوامر تنفيذ تلقائية للمنصة وتحتاج قراراً يدوياً.",
+      "versionReason": "تحوّل الحالة: DEVELOPING → WATCH",
+      "createdAt": "2026-12-18T11:36:53.662Z",
+      "expiresAt": "2026-12-18T13:06:53.662Z"
+    },
+    {
+      "id": "plan-v18-1797593751678",
+      "version": 18,
+      "market": "FUTURES",
+      "direction": "SHORT",
+      "opportunityState": "DEVELOPING",
+      "entryZone": {
+        "low": 644.2,
+        "high": 645.7,
+        "optimal": 644.95,
+        "structureBasis": "منطقة فجوة قيمة عادلة FVG بيعية (08:00)",
+        "distancePct": 0.49
+      },
+      "stopLoss": {
+        "price": 653.75,
+        "invalidationLevel": 652.3,
+        "atrBuffer": 1.45,
+        "distancePct": 1.36,
+        "basis": "أعلى قمة الهيكل ($652.30) + 0.45 ATR"
+      },
+      "targets": {
+        "tp1": 593.6,
+        "tp2": 622.07,
+        "tp3": 593.6,
+        "tp1Basis": "منطقة سيولة / دعم تالي",
+        "tp2Basis": "مستوى هيكلي أدنى / EQL",
+        "tp3Basis": "منطقة طلب كبرى (4H/1D)"
+      },
+      "riskReward": {
+        "rawRrTp1": 5.84,
+        "rawRrTp2": 2.6,
+        "rawRrTp3": 5.84,
+        "netRrTp1": 5.71,
+        "netRrTp2": 2.47,
+        "estimatedFeePct": 0.1,
+        "fundingCostPct": -0.02,
+        "slippageBufferPct": 0.08,
+        "acceptable": true
+      },
+      "invalidationConditions": [
+        {
+          "label": "كسر مستوى إبطال الهيكل ($652.30)",
+          "triggered": false,
+          "detail": "إغلاق أعلى $652.30 يلغي فرضية المقاومة الهيكلية."
+        },
+        {
+          "label": "فشل تأكيد الاختراق (Fake Breakout)",
+          "triggered": false,
+          "detail": "مراقبة ثبات الإغلاق خارج مستوى السيولة."
+        },
+        {
+          "label": "تدهور تدفق السيولة (CVD & Whales)",
+          "triggered": false,
+          "detail": "التدفق لا يعاكس السيناريو حالياً."
+        },
+        {
+          "label": "تقادم الخطة أو توسع التقلب المفرط",
+          "triggered": false,
+          "detail": "صلاحية الخطة 90 دقيقة ما لم تتفعل عند منطقة الدخول."
+        }
+      ],
+      "tradeManagementRules": [
+        "تحقيق TP1 ($593.60): إغلاق 40% من المركز ونقل وقف الخسارة إلى نقطة الدخول (Breakeven).",
+        "تجاوز +2.0R: تفعيل قفل الربح المتحرك (+0.5R) وحماية المركز نحو TP2 ($622.07).",
+        "ضعف الزخم (هبوط ADX < 20 أو انعكاس Spot CVD): تقليص المخاطرة قبل الوصول للوقف.",
+        "خروج تحليلي مبكر فوراً عند تحقق أي من شروط الإبطال الهيكلية أعلاه."
+      ],
+      "manualDecisionNotice": "خطة تحليلية فقط — لا يتم إرسال أي أوامر تنفيذ تلقائية للمنصة وتحتاج قراراً يدوياً.",
+      "versionReason": "تحوّل الحالة: WATCH → DEVELOPING",
+      "createdAt": "2026-12-18T11:35:53.846Z",
+      "expiresAt": "2026-12-18T13:05:53.846Z"
+    },
+    {
+      "id": "plan-v17-1797593691703",
+      "version": 17,
+      "market": "FUTURES",
+      "direction": "SHORT",
+      "opportunityState": "WATCH",
+      "entryZone": {
+        "low": 644.2,
+        "high": 645.7,
+        "optimal": 644.95,
+        "structureBasis": "منطقة فجوة قيمة عادلة FVG بيعية (08:00)",
+        "distancePct": 0.54
+      },
+      "stopLoss": {
+        "price": 653.75,
+        "invalidationLevel": 652.3,
+        "atrBuffer": 1.45,
+        "distancePct": 1.36,
+        "basis": "أعلى قمة الهيكل ($652.30) + 0.45 ATR"
+      },
+      "targets": {
+        "tp1": 593.6,
+        "tp2": 622.07,
+        "tp3": 593.6,
+        "tp1Basis": "منطقة سيولة / دعم تالي",
+        "tp2Basis": "مستوى هيكلي أدنى / EQL",
+        "tp3Basis": "منطقة طلب كبرى (4H/1D)"
+      },
+      "riskReward": {
+        "rawRrTp1": 5.84,
+        "rawRrTp2": 2.6,
+        "rawRrTp3": 5.84,
+        "netRrTp1": 5.71,
+        "netRrTp2": 2.47,
+        "estimatedFeePct": 0.1,
+        "fundingCostPct": -0.02,
+        "slippageBufferPct": 0.08,
+        "acceptable": true
+      },
+      "invalidationConditions": [
+        {
+          "label": "كسر مستوى إبطال الهيكل ($652.30)",
+          "triggered": false,
+          "detail": "إغلاق أعلى $652.30 يلغي فرضية المقاومة الهيكلية."
+        },
+        {
+          "label": "فشل تأكيد الاختراق (Fake Breakout)",
+          "triggered": false,
+          "detail": "مراقبة ثبات الإغلاق خارج مستوى السيولة."
+        },
+        {
+          "label": "تدهور تدفق السيولة (CVD & Whales)",
+          "triggered": false,
+          "detail": "التدفق لا يعاكس السيناريو حالياً."
+        },
+        {
+          "label": "تقادم الخطة أو توسع التقلب المفرط",
+          "triggered": false,
+          "detail": "صلاحية الخطة 90 دقيقة ما لم تتفعل عند منطقة الدخول."
+        }
+      ],
+      "tradeManagementRules": [
+        "تحقيق TP1 ($593.60): إغلاق 40% من المركز ونقل وقف الخسارة إلى نقطة الدخول (Breakeven).",
+        "تجاوز +2.0R: تفعيل قفل الربح المتحرك (+0.5R) وحماية المركز نحو TP2 ($622.07).",
+        "ضعف الزخم (هبوط ADX < 20 أو انعكاس Spot CVD): تقليص المخاطرة قبل الوصول للوقف.",
+        "خروج تحليلي مبكر فوراً عند تحقق أي من شروط الإبطال الهيكلية أعلاه."
+      ],
+      "manualDecisionNotice": "خطة تحليلية فقط — لا يتم إرسال أي أوامر تنفيذ تلقائية للمنصة وتحتاج قراراً يدوياً.",
+      "versionReason": "تحوّل الحالة: DEVELOPING → WATCH",
+      "createdAt": "2026-12-18T11:34:53.201Z",
+      "expiresAt": "2026-12-18T13:04:53.201Z"
+    },
+    {
+      "id": "plan-v16-1797593571664",
+      "version": 16,
+      "market": "FUTURES",
+      "direction": "SHORT",
+      "opportunityState": "DEVELOPING",
+      "entryZone": {
+        "low": 644.2,
+        "high": 645.7,
+        "optimal": 644.95,
+        "structureBasis": "منطقة فجوة قيمة عادلة FVG بيعية (08:00)",
+        "distancePct": 0.38
+      },
+      "stopLoss": {
+        "price": 653.75,
+        "invalidationLevel": 652.3,
+        "atrBuffer": 1.45,
+        "distancePct": 1.36,
+        "basis": "أعلى قمة الهيكل ($652.30) + 0.45 ATR"
+      },
+      "targets": {
+        "tp1": 593.6,
+        "tp2": 622.07,
+        "tp3": 593.6,
+        "tp1Basis": "منطقة سيولة / دعم تالي",
+        "tp2Basis": "مستوى هيكلي أدنى / EQL",
+        "tp3Basis": "منطقة طلب كبرى (4H/1D)"
+      },
+      "riskReward": {
+        "rawRrTp1": 5.84,
+        "rawRrTp2": 2.6,
+        "rawRrTp3": 5.84,
+        "netRrTp1": 5.71,
+        "netRrTp2": 2.47,
+        "estimatedFeePct": 0.1,
+        "fundingCostPct": -0.02,
+        "slippageBufferPct": 0.08,
+        "acceptable": true
+      },
+      "invalidationConditions": [
+        {
+          "label": "كسر مستوى إبطال الهيكل ($652.30)",
+          "triggered": false,
+          "detail": "إغلاق أعلى $652.30 يلغي فرضية المقاومة الهيكلية."
+        },
+        {
+          "label": "فشل تأكيد الاختراق (Fake Breakout)",
+          "triggered": false,
+          "detail": "مراقبة ثبات الإغلاق خارج مستوى السيولة."
+        },
+        {
+          "label": "تدهور تدفق السيولة (CVD & Whales)",
+          "triggered": false,
+          "detail": "التدفق لا يعاكس السيناريو حالياً."
+        },
+        {
+          "label": "تقادم الخطة أو توسع التقلب المفرط",
+          "triggered": false,
+          "detail": "صلاحية الخطة 90 دقيقة ما لم تتفعل عند منطقة الدخول."
+        }
+      ],
+      "tradeManagementRules": [
+        "تحقيق TP1 ($593.60): إغلاق 40% من المركز ونقل وقف الخسارة إلى نقطة الدخول (Breakeven).",
+        "تجاوز +2.0R: تفعيل قفل الربح المتحرك (+0.5R) وحماية المركز نحو TP2 ($622.07).",
+        "ضعف الزخم (هبوط ADX < 20 أو انعكاس Spot CVD): تقليص المخاطرة قبل الوصول للوقف.",
+        "خروج تحليلي مبكر فوراً عند تحقق أي من شروط الإبطال الهيكلية أعلاه."
+      ],
+      "manualDecisionNotice": "خطة تحليلية فقط — لا يتم إرسال أي أوامر تنفيذ تلقائية للمنصة وتحتاج قراراً يدوياً.",
+      "versionReason": "تحوّل الحالة: WATCH → DEVELOPING",
+      "createdAt": "2026-12-18T11:32:53.162Z",
+      "expiresAt": "2026-12-18T13:02:53.162Z"
+    },
+    {
+      "id": "plan-v15-1797593511677",
+      "version": 15,
+      "market": "FUTURES",
+      "direction": "SHORT",
+      "opportunityState": "WATCH",
+      "entryZone": {
+        "low": 644.2,
+        "high": 645.7,
+        "optimal": 644.95,
+        "structureBasis": "منطقة فجوة قيمة عادلة FVG بيعية (08:00)",
+        "distancePct": 0.41
+      },
+      "stopLoss": {
+        "price": 653.75,
+        "invalidationLevel": 652.3,
+        "atrBuffer": 1.45,
+        "distancePct": 1.36,
+        "basis": "أعلى قمة الهيكل ($652.30) + 0.45 ATR"
+      },
+      "targets": {
+        "tp1": 593.6,
+        "tp2": 622.07,
+        "tp3": 593.6,
+        "tp1Basis": "منطقة سيولة / دعم تالي",
+        "tp2Basis": "مستوى هيكلي أدنى / EQL",
+        "tp3Basis": "منطقة طلب كبرى (4H/1D)"
+      },
+      "riskReward": {
+        "rawRrTp1": 5.84,
+        "rawRrTp2": 2.6,
+        "rawRrTp3": 5.84,
+        "netRrTp1": 5.71,
+        "netRrTp2": 2.47,
+        "estimatedFeePct": 0.1,
+        "fundingCostPct": -0.02,
+        "slippageBufferPct": 0.08,
+        "acceptable": true
+      },
+      "invalidationConditions": [
+        {
+          "label": "كسر مستوى إبطال الهيكل ($652.30)",
+          "triggered": false,
+          "detail": "إغلاق أعلى $652.30 يلغي فرضية المقاومة الهيكلية."
+        },
+        {
+          "label": "فشل تأكيد الاختراق (Fake Breakout)",
+          "triggered": false,
+          "detail": "مراقبة ثبات الإغلاق خارج مستوى السيولة."
+        },
+        {
+          "label": "تدهور تدفق السيولة (CVD & Whales)",
+          "triggered": false,
+          "detail": "التدفق لا يعاكس السيناريو حالياً."
+        },
+        {
+          "label": "تقادم الخطة أو توسع التقلب المفرط",
+          "triggered": false,
+          "detail": "صلاحية الخطة 90 دقيقة ما لم تتفعل عند منطقة الدخول."
+        }
+      ],
+      "tradeManagementRules": [
+        "تحقيق TP1 ($593.60): إغلاق 40% من المركز ونقل وقف الخسارة إلى نقطة الدخول (Breakeven).",
+        "تجاوز +2.0R: تفعيل قفل الربح المتحرك (+0.5R) وحماية المركز نحو TP2 ($622.07).",
+        "ضعف الزخم (هبوط ADX < 20 أو انعكاس Spot CVD): تقليص المخاطرة قبل الوصول للوقف.",
+        "خروج تحليلي مبكر فوراً عند تحقق أي من شروط الإبطال الهيكلية أعلاه."
+      ],
+      "manualDecisionNotice": "خطة تحليلية فقط — لا يتم إرسال أي أوامر تنفيذ تلقائية للمنصة وتحتاج قراراً يدوياً.",
+      "versionReason": "تحوّل الحالة: DEVELOPING → WATCH",
+      "createdAt": "2026-12-18T11:31:53.206Z",
+      "expiresAt": "2026-12-18T13:01:53.206Z"
+    },
+    {
+      "id": "plan-v14-1797593451680",
+      "version": 14,
+      "market": "FUTURES",
+      "direction": "SHORT",
+      "opportunityState": "DEVELOPING",
+      "entryZone": {
+        "low": 644.2,
+        "high": 645.7,
+        "optimal": 644.95,
+        "structureBasis": "منطقة فجوة قيمة عادلة FVG بيعية (08:00)",
+        "distancePct": 0.26
+      },
+      "stopLoss": {
+        "price": 653.75,
+        "invalidationLevel": 652.3,
+        "atrBuffer": 1.45,
+        "distancePct": 1.36,
+        "basis": "أعلى قمة الهيكل ($652.30) + 0.45 ATR"
+      },
+      "targets": {
+        "tp1": 593.6,
+        "tp2": 622.07,
+        "tp3": 593.6,
+        "tp1Basis": "منطقة سيولة / دعم تالي",
+        "tp2Basis": "مستوى هيكلي أدنى / EQL",
+        "tp3Basis": "منطقة طلب كبرى (4H/1D)"
+      },
+      "riskReward": {
+        "rawRrTp1": 5.84,
+        "rawRrTp2": 2.6,
+        "rawRrTp3": 5.84,
+        "netRrTp1": 5.71,
+        "netRrTp2": 2.47,
+        "estimatedFeePct": 0.1,
+        "fundingCostPct": -0.02,
+        "slippageBufferPct": 0.08,
+        "acceptable": true
+      },
+      "invalidationConditions": [
+        {
+          "label": "كسر مستوى إبطال الهيكل ($652.30)",
+          "triggered": false,
+          "detail": "إغلاق أعلى $652.30 يلغي فرضية المقاومة الهيكلية."
+        },
+        {
+          "label": "فشل تأكيد الاختراق (Fake Breakout)",
+          "triggered": false,
+          "detail": "مراقبة ثبات الإغلاق خارج مستوى السيولة."
+        },
+        {
+          "label": "تدهور تدفق السيولة (CVD & Whales)",
+          "triggered": false,
+          "detail": "التدفق لا يعاكس السيناريو حالياً."
+        },
+        {
+          "label": "تقادم الخطة أو توسع التقلب المفرط",
+          "triggered": false,
+          "detail": "صلاحية الخطة 90 دقيقة ما لم تتفعل عند منطقة الدخول."
+        }
+      ],
+      "tradeManagementRules": [
+        "تحقيق TP1 ($593.60): إغلاق 40% من المركز ونقل وقف الخسارة إلى نقطة الدخول (Breakeven).",
+        "تجاوز +2.0R: تفعيل قفل الربح المتحرك (+0.5R) وحماية المركز نحو TP2 ($622.07).",
+        "ضعف الزخم (هبوط ADX < 20 أو انعكاس Spot CVD): تقليص المخاطرة قبل الوصول للوقف.",
+        "خروج تحليلي مبكر فوراً عند تحقق أي من شروط الإبطال الهيكلية أعلاه."
+      ],
+      "manualDecisionNotice": "خطة تحليلية فقط — لا يتم إرسال أي أوامر تنفيذ تلقائية للمنصة وتحتاج قراراً يدوياً.",
+      "versionReason": "تحوّل الحالة: EXPIRED → DEVELOPING",
+      "createdAt": "2026-12-18T11:30:54.053Z",
+      "expiresAt": "2026-12-18T13:00:54.053Z"
+    },
+    {
+      "id": "plan-v13-1797593391787",
+      "version": 13,
+      "market": "FUTURES",
+      "direction": "SHORT",
+      "opportunityState": "EXPIRED",
+      "entryZone": {
+        "low": 644.2,
+        "high": 645.7,
+        "optimal": 644.95,
+        "structureBasis": "منطقة فجوة قيمة عادلة FVG بيعية (08:00)",
+        "distancePct": 0.29
+      },
+      "stopLoss": {
+        "price": 653.79,
+        "invalidationLevel": 652.3,
+        "atrBuffer": 1.49,
+        "distancePct": 1.37,
+        "basis": "أعلى قمة الهيكل ($652.30) + 0.45 ATR"
+      },
+      "targets": {
+        "tp1": 593.6,
+        "tp2": 621.97,
+        "tp3": 593.6,
+        "tp1Basis": "منطقة سيولة / دعم تالي",
+        "tp2Basis": "مستوى هيكلي أدنى / EQL",
+        "tp3Basis": "منطقة طلب كبرى (4H/1D)"
+      },
+      "riskReward": {
+        "rawRrTp1": 5.81,
+        "rawRrTp2": 2.6,
+        "rawRrTp3": 5.81,
+        "netRrTp1": 5.68,
+        "netRrTp2": 2.47,
+        "estimatedFeePct": 0.1,
+        "fundingCostPct": -0.02,
+        "slippageBufferPct": 0.08,
+        "acceptable": true
+      },
+      "invalidationConditions": [
+        {
+          "label": "كسر مستوى إبطال الهيكل ($652.30)",
+          "triggered": false,
+          "detail": "إغلاق أعلى $652.30 يلغي فرضية المقاومة الهيكلية."
+        },
+        {
+          "label": "فشل تأكيد الاختراق (Fake Breakout)",
+          "triggered": false,
+          "detail": "مراقبة ثبات الإغلاق خارج مستوى السيولة."
+        },
+        {
+          "label": "تدهور تدفق السيولة (CVD & Whales)",
+          "triggered": false,
+          "detail": "التدفق لا يعاكس السيناريو حالياً."
+        },
+        {
+          "label": "تقادم الخطة أو توسع التقلب المفرط",
+          "triggered": true,
+          "detail": "صلاحية الخطة 90 دقيقة ما لم تتفعل عند منطقة الدخول."
+        }
+      ],
+      "tradeManagementRules": [
+        "تحقيق TP1 ($593.60): إغلاق 40% من المركز ونقل وقف الخسارة إلى نقطة الدخول (Breakeven).",
+        "تجاوز +2.0R: تفعيل قفل الربح المتحرك (+0.5R) وحماية المركز نحو TP2 ($621.97).",
+        "ضعف الزخم (هبوط ADX < 20 أو انعكاس Spot CVD): تقليص المخاطرة قبل الوصول للوقف.",
+        "خروج تحليلي مبكر فوراً عند تحقق أي من شروط الإبطال الهيكلية أعلاه."
+      ],
+      "manualDecisionNotice": "خطة تحليلية فقط — لا يتم إرسال أي أوامر تنفيذ تلقائية للمنصة وتحتاج قراراً يدوياً.",
+      "versionReason": "تحوّل الحالة: BLOCKED → EXPIRED",
+      "createdAt": "2026-12-18T11:29:53.947Z",
+      "expiresAt": "2026-12-18T12:59:53.947Z"
+    },
+    {
+      "id": "plan-v12-1797587530958",
+      "version": 12,
+      "market": "FUTURES",
+      "direction": "SHORT",
+      "opportunityState": "BLOCKED",
+      "entryZone": {
+        "low": 674.9,
+        "high": 678.6,
+        "optimal": 676.75,
+        "structureBasis": "منطقة Order Block بيعية (22:00)",
+        "distancePct": 5.99
+      },
+      "stopLoss": {
+        "price": 681.15,
+        "invalidationLevel": 678.6,
+        "atrBuffer": 1.6,
+        "distancePct": 0.65,
+        "basis": "أعلى قمة الهيكل ($678.60) + 0.45 ATR"
+      },
+      "targets": {
+        "tp1": 656,
+        "tp2": 644.07,
+        "tp3": 637.1,
+        "tp1Basis": "منطقة سيولة / دعم تالي",
+        "tp2Basis": "مستوى هيكلي أدنى / EQL",
+        "tp3Basis": "منطقة طلب كبرى (4H/1D)"
+      },
+      "riskReward": {
+        "rawRrTp1": 4.72,
+        "rawRrTp2": 7.43,
+        "rawRrTp3": 9.01,
+        "netRrTp1": 4.44,
+        "netRrTp2": 7.15,
+        "estimatedFeePct": 0.1,
+        "fundingCostPct": -0.02,
+        "slippageBufferPct": 0.08,
+        "acceptable": true
+      },
+      "invalidationConditions": [
+        {
+          "label": "كسر مستوى إبطال الهيكل ($678.60)",
+          "triggered": false,
+          "detail": "إغلاق أعلى $678.60 يلغي فرضية المقاومة الهيكلية."
+        },
+        {
+          "label": "فشل تأكيد الاختراق (Fake Breakout)",
+          "triggered": true,
+          "detail": "تم رصد عودة داخل النطاق / Sweep مضاد."
+        },
+        {
+          "label": "تدهور تدفق السيولة (CVD & Whales)",
+          "triggered": false,
+          "detail": "التدفق لا يعاكس السيناريو حالياً."
+        },
+        {
+          "label": "تقادم الخطة أو توسع التقلب المفرط",
+          "triggered": false,
+          "detail": "صلاحية الخطة 90 دقيقة ما لم تتفعل عند منطقة الدخول."
+        }
+      ],
+      "tradeManagementRules": [
+        "تحقيق TP1 ($656.00): إغلاق 40% من المركز ونقل وقف الخسارة إلى نقطة الدخول (Breakeven).",
+        "تجاوز +2.0R: تفعيل قفل الربح المتحرك (+0.5R) وحماية المركز نحو TP2 ($644.07).",
+        "ضعف الزخم (هبوط ADX < 20 أو انعكاس Spot CVD): تقليص المخاطرة قبل الوصول للوقف.",
+        "خروج تحليلي مبكر فوراً عند تحقق أي من شروط الإبطال الهيكلية أعلاه."
+      ],
+      "manualDecisionNotice": "خطة تحليلية فقط — لا يتم إرسال أي أوامر تنفيذ تلقائية للمنصة وتحتاج قراراً يدوياً.",
+      "versionReason": "تحوّل الحالة: EXPIRED → BLOCKED",
+      "createdAt": "2026-12-18T09:52:12.476Z",
+      "expiresAt": "2026-12-18T11:22:12.476Z"
+    },
+    {
+      "id": "plan-v11-1797587471016",
+      "version": 11,
+      "market": "FUTURES",
+      "direction": "SHORT",
+      "opportunityState": "EXPIRED",
+      "entryZone": {
+        "low": 674.9,
+        "high": 678.6,
+        "optimal": 676.75,
+        "structureBasis": "منطقة Order Block بيعية (22:00)",
+        "distancePct": 5.91
+      },
+      "stopLoss": {
+        "price": 681.15,
+        "invalidationLevel": 678.6,
+        "atrBuffer": 1.6,
+        "distancePct": 0.65,
+        "basis": "أعلى قمة الهيكل ($678.60) + 0.45 ATR"
+      },
+      "targets": {
+        "tp1": 656,
+        "tp2": 644.07,
+        "tp3": 637.1,
+        "tp1Basis": "منطقة سيولة / دعم تالي",
+        "tp2Basis": "مستوى هيكلي أدنى / EQL",
+        "tp3Basis": "منطقة طلب كبرى (4H/1D)"
+      },
+      "riskReward": {
+        "rawRrTp1": 4.72,
+        "rawRrTp2": 7.43,
+        "rawRrTp3": 9.01,
+        "netRrTp1": 4.44,
+        "netRrTp2": 7.15,
+        "estimatedFeePct": 0.1,
+        "fundingCostPct": -0.02,
+        "slippageBufferPct": 0.08,
+        "acceptable": true
+      },
+      "invalidationConditions": [
+        {
+          "label": "كسر مستوى إبطال الهيكل ($678.60)",
+          "triggered": false,
+          "detail": "إغلاق أعلى $678.60 يلغي فرضية المقاومة الهيكلية."
+        },
+        {
+          "label": "فشل تأكيد الاختراق (Fake Breakout)",
+          "triggered": true,
+          "detail": "تم رصد عودة داخل النطاق / Sweep مضاد."
+        },
+        {
+          "label": "تدهور تدفق السيولة (CVD & Whales)",
+          "triggered": false,
+          "detail": "التدفق لا يعاكس السيناريو حالياً."
+        },
+        {
+          "label": "تقادم الخطة أو توسع التقلب المفرط",
+          "triggered": true,
+          "detail": "صلاحية الخطة 90 دقيقة ما لم تتفعل عند منطقة الدخول."
+        }
+      ],
+      "tradeManagementRules": [
+        "تحقيق TP1 ($656.00): إغلاق 40% من المركز ونقل وقف الخسارة إلى نقطة الدخول (Breakeven).",
+        "تجاوز +2.0R: تفعيل قفل الربح المتحرك (+0.5R) وحماية المركز نحو TP2 ($644.07).",
+        "ضعف الزخم (هبوط ADX < 20 أو انعكاس Spot CVD): تقليص المخاطرة قبل الوصول للوقف.",
+        "خروج تحليلي مبكر فوراً عند تحقق أي من شروط الإبطال الهيكلية أعلاه."
+      ],
+      "manualDecisionNotice": "خطة تحليلية فقط — لا يتم إرسال أي أوامر تنفيذ تلقائية للمنصة وتحتاج قراراً يدوياً.",
+      "versionReason": "تحوّل الحالة: BLOCKED → EXPIRED",
+      "createdAt": "2026-12-18T09:51:12.196Z",
+      "expiresAt": "2026-12-18T11:21:12.196Z"
+    },
+    {
+      "id": "plan-v10-1797517010025",
+      "version": 10,
+      "market": "FUTURES",
+      "direction": "SHORT",
+      "opportunityState": "BLOCKED",
+      "entryZone": {
+        "low": 663.57,
+        "high": 665.45,
+        "optimal": 664.51,
+        "structureBasis": "منطقة رفض هيكلي قرب VWAP / مقاومة 15m",
+        "distancePct": 0.09
+      },
+      "stopLoss": {
+        "price": 674.97,
+        "invalidationLevel": 673.1,
+        "atrBuffer": 1.87,
+        "distancePct": 1.57,
+        "basis": "أعلى قمة الهيكل ($673.10) + 0.45 ATR"
+      },
+      "targets": {
+        "tp1": 649.85,
+        "tp2": 594.3,
+        "tp3": 624.76,
+        "tp1Basis": "منطقة سيولة / دعم تالي",
+        "tp2Basis": "مستوى هيكلي أدنى / EQL",
+        "tp3Basis": "منطقة طلب كبرى (4H/1D)"
+      },
+      "riskReward": {
+        "rawRrTp1": 1.4,
+        "rawRrTp2": 6.71,
+        "rawRrTp3": 3.8,
+        "netRrTp1": 1.29,
+        "netRrTp2": 6.6,
+        "estimatedFeePct": 0.1,
+        "fundingCostPct": -0.017,
+        "slippageBufferPct": 0.08,
+        "acceptable": false
+      },
+      "invalidationConditions": [
+        {
+          "label": "كسر مستوى إبطال الهيكل ($673.10)",
+          "triggered": false,
+          "detail": "إغلاق أعلى $673.10 يلغي فرضية المقاومة الهيكلية."
+        },
+        {
+          "label": "فشل تأكيد الاختراق (Fake Breakout)",
+          "triggered": false,
+          "detail": "مراقبة ثبات الإغلاق خارج مستوى السيولة."
+        },
+        {
+          "label": "تدهور تدفق السيولة (CVD & Whales)",
+          "triggered": false,
+          "detail": "التدفق لا يعاكس السيناريو حالياً."
+        },
+        {
+          "label": "تقادم الخطة أو توسع التقلب المفرط",
+          "triggered": false,
+          "detail": "صلاحية الخطة 90 دقيقة ما لم تتفعل عند منطقة الدخول."
+        }
+      ],
+      "tradeManagementRules": [
+        "تحقيق TP1 ($649.85): إغلاق 40% من المركز ونقل وقف الخسارة إلى نقطة الدخول (Breakeven).",
+        "تجاوز +2.0R: تفعيل قفل الربح المتحرك (+0.5R) وحماية المركز نحو TP2 ($594.30).",
+        "ضعف الزخم (هبوط ADX < 20 أو انعكاس Spot CVD): تقليص المخاطرة قبل الوصول للوقف.",
+        "خروج تحليلي مبكر فوراً عند تحقق أي من شروط الإبطال الهيكلية أعلاه."
+      ],
+      "manualDecisionNotice": "خطة تحليلية فقط — لا يتم إرسال أي أوامر تنفيذ تلقائية للمنصة وتحتاج قراراً يدوياً.",
+      "versionReason": "تحوّل الحالة: WATCH → BLOCKED",
+      "createdAt": "2026-12-17T14:16:51.630Z",
+      "expiresAt": "2026-12-17T15:46:51.630Z"
+    },
+    {
+      "id": "plan-v9-1797516709991",
+      "version": 9,
+      "market": "FUTURES",
+      "direction": "SHORT",
+      "opportunityState": "WATCH",
+      "entryZone": {
+        "low": 663.37,
+        "high": 665.26,
+        "optimal": 664.32,
+        "structureBasis": "منطقة رفض هيكلي قرب VWAP / مقاومة 15m",
+        "distancePct": 0.05
+      },
+      "stopLoss": {
+        "price": 674.99,
+        "invalidationLevel": 673.1,
+        "atrBuffer": 1.89,
+        "distancePct": 1.61,
+        "basis": "أعلى قمة الهيكل ($673.10) + 0.45 ATR"
+      },
+      "targets": {
+        "tp1": 648.55,
+        "tp2": 594.3,
+        "tp3": 623.77,
+        "tp1Basis": "منطقة سيولة / دعم تالي",
+        "tp2Basis": "مستوى هيكلي أدنى / EQL",
+        "tp3Basis": "منطقة طلب كبرى (4H/1D)"
+      },
+      "riskReward": {
+        "rawRrTp1": 1.48,
+        "rawRrTp2": 6.56,
+        "rawRrTp3": 3.8,
+        "netRrTp1": 1.37,
+        "netRrTp2": 6.45,
+        "estimatedFeePct": 0.1,
+        "fundingCostPct": -0.017,
+        "slippageBufferPct": 0.08,
+        "acceptable": true
+      },
+      "invalidationConditions": [
+        {
+          "label": "كسر مستوى إبطال الهيكل ($673.10)",
+          "triggered": false,
+          "detail": "إغلاق أعلى $673.10 يلغي فرضية المقاومة الهيكلية."
+        },
+        {
+          "label": "فشل تأكيد الاختراق (Fake Breakout)",
+          "triggered": false,
+          "detail": "مراقبة ثبات الإغلاق خارج مستوى السيولة."
+        },
+        {
+          "label": "تدهور تدفق السيولة (CVD & Whales)",
+          "triggered": false,
+          "detail": "التدفق لا يعاكس السيناريو حالياً."
+        },
+        {
+          "label": "تقادم الخطة أو توسع التقلب المفرط",
+          "triggered": false,
+          "detail": "صلاحية الخطة 90 دقيقة ما لم تتفعل عند منطقة الدخول."
+        }
+      ],
+      "tradeManagementRules": [
+        "تحقيق TP1 ($648.55): إغلاق 40% من المركز ونقل وقف الخسارة إلى نقطة الدخول (Breakeven).",
+        "تجاوز +2.0R: تفعيل قفل الربح المتحرك (+0.5R) وحماية المركز نحو TP2 ($594.30).",
+        "ضعف الزخم (هبوط ADX < 20 أو انعكاس Spot CVD): تقليص المخاطرة قبل الوصول للوقف.",
+        "خروج تحليلي مبكر فوراً عند تحقق أي من شروط الإبطال الهيكلية أعلاه."
+      ],
+      "manualDecisionNotice": "خطة تحليلية فقط — لا يتم إرسال أي أوامر تنفيذ تلقائية للمنصة وتحتاج قراراً يدوياً.",
+      "versionReason": "تحوّل الحالة: BLOCKED → WATCH",
+      "createdAt": "2026-12-17T14:11:51.498Z",
+      "expiresAt": "2026-12-17T15:41:51.498Z"
+    },
+    {
+      "id": "plan-v8-1797516590026",
+      "version": 8,
+      "market": "FUTURES",
+      "direction": "SHORT",
+      "opportunityState": "BLOCKED",
+      "entryZone": {
+        "low": 663.23,
+        "high": 665.11,
+        "optimal": 664.17,
+        "structureBasis": "منطقة رفض هيكلي قرب VWAP / مقاومة 15m",
+        "distancePct": 0.13
+      },
+      "stopLoss": {
+        "price": 674.99,
+        "invalidationLevel": 673.1,
+        "atrBuffer": 1.89,
+        "distancePct": 1.63,
+        "basis": "أعلى قمة الهيكل ($673.10) + 0.45 ATR"
+      },
+      "targets": {
+        "tp1": 648.55,
+        "tp2": 594.3,
+        "tp3": 623.05,
+        "tp1Basis": "منطقة سيولة / دعم تالي",
+        "tp2Basis": "مستوى هيكلي أدنى / EQL",
+        "tp3Basis": "منطقة طلب كبرى (4H/1D)"
+      },
+      "riskReward": {
+        "rawRrTp1": 1.44,
+        "rawRrTp2": 6.46,
+        "rawRrTp3": 3.8,
+        "netRrTp1": 1.33,
+        "netRrTp2": 6.35,
+        "estimatedFeePct": 0.1,
+        "fundingCostPct": -0.017,
+        "slippageBufferPct": 0.08,
+        "acceptable": false
+      },
+      "invalidationConditions": [
+        {
+          "label": "كسر مستوى إبطال الهيكل ($673.10)",
+          "triggered": false,
+          "detail": "إغلاق أعلى $673.10 يلغي فرضية المقاومة الهيكلية."
+        },
+        {
+          "label": "فشل تأكيد الاختراق (Fake Breakout)",
+          "triggered": false,
+          "detail": "مراقبة ثبات الإغلاق خارج مستوى السيولة."
+        },
+        {
+          "label": "تدهور تدفق السيولة (CVD & Whales)",
+          "triggered": false,
+          "detail": "التدفق لا يعاكس السيناريو حالياً."
+        },
+        {
+          "label": "تقادم الخطة أو توسع التقلب المفرط",
+          "triggered": false,
+          "detail": "صلاحية الخطة 90 دقيقة ما لم تتفعل عند منطقة الدخول."
+        }
+      ],
+      "tradeManagementRules": [
+        "تحقيق TP1 ($648.55): إغلاق 40% من المركز ونقل وقف الخسارة إلى نقطة الدخول (Breakeven).",
+        "تجاوز +2.0R: تفعيل قفل الربح المتحرك (+0.5R) وحماية المركز نحو TP2 ($594.30).",
+        "ضعف الزخم (هبوط ADX < 20 أو انعكاس Spot CVD): تقليص المخاطرة قبل الوصول للوقف.",
+        "خروج تحليلي مبكر فوراً عند تحقق أي من شروط الإبطال الهيكلية أعلاه."
+      ],
+      "manualDecisionNotice": "خطة تحليلية فقط — لا يتم إرسال أي أوامر تنفيذ تلقائية للمنصة وتحتاج قراراً يدوياً.",
+      "versionReason": "تحوّل الحالة: WATCH → BLOCKED",
+      "createdAt": "2026-12-17T14:09:52.222Z",
+      "expiresAt": "2026-12-17T15:39:52.222Z"
+    },
+    {
+      "id": "plan-v7-1797514206854",
+      "version": 7,
+      "market": "FUTURES",
+      "direction": "SHORT",
+      "opportunityState": "WATCH",
+      "entryZone": {
+        "low": 665.57,
+        "high": 667.47,
+        "optimal": 666.52,
+        "structureBasis": "منطقة رفض هيكلي قرب VWAP / مقاومة 15m",
+        "distancePct": 0.05
+      },
+      "stopLoss": {
+        "price": 675,
+        "invalidationLevel": 673.1,
+        "atrBuffer": 1.9,
+        "distancePct": 1.27,
+        "basis": "أعلى قمة الهيكل ($673.10) + 0.45 ATR"
+      },
+      "targets": {
+        "tp1": 646.79,
+        "tp2": 594.3,
+        "tp3": 634.3,
+        "tp1Basis": "منطقة سيولة / دعم تالي",
+        "tp2Basis": "مستوى هيكلي أدنى / EQL",
+        "tp3Basis": "منطقة طلب كبرى (4H/1D)"
+      },
+      "riskReward": {
+        "rawRrTp1": 2.33,
+        "rawRrTp2": 8.52,
+        "rawRrTp3": 3.8,
+        "netRrTp1": 2.19,
+        "netRrTp2": 8.38,
+        "estimatedFeePct": 0.1,
+        "fundingCostPct": -0.0176,
+        "slippageBufferPct": 0.08,
+        "acceptable": true
+      },
+      "invalidationConditions": [
+        {
+          "label": "كسر مستوى إبطال الهيكل ($673.10)",
+          "triggered": false,
+          "detail": "إغلاق أعلى $673.10 يلغي فرضية المقاومة الهيكلية."
+        },
+        {
+          "label": "فشل تأكيد الاختراق (Fake Breakout)",
+          "triggered": false,
+          "detail": "مراقبة ثبات الإغلاق خارج مستوى السيولة."
+        },
+        {
+          "label": "تدهور تدفق السيولة (CVD & Whales)",
+          "triggered": false,
+          "detail": "التدفق لا يعاكس السيناريو حالياً."
+        },
+        {
+          "label": "تقادم الخطة أو توسع التقلب المفرط",
+          "triggered": false,
+          "detail": "صلاحية الخطة 90 دقيقة ما لم تتفعل عند منطقة الدخول."
+        }
+      ],
+      "tradeManagementRules": [
+        "تحقيق TP1 ($646.79): إغلاق 40% من المركز ونقل وقف الخسارة إلى نقطة الدخول (Breakeven).",
+        "تجاوز +2.0R: تفعيل قفل الربح المتحرك (+0.5R) وحماية المركز نحو TP2 ($594.30).",
+        "ضعف الزخم (هبوط ADX < 20 أو انعكاس Spot CVD): تقليص المخاطرة قبل الوصول للوقف.",
+        "خروج تحليلي مبكر فوراً عند تحقق أي من شروط الإبطال الهيكلية أعلاه."
+      ],
+      "manualDecisionNotice": "خطة تحليلية فقط — لا يتم إرسال أي أوامر تنفيذ تلقائية للمنصة وتحتاج قراراً يدوياً.",
+      "versionReason": "تحوّل الحالة: BLOCKED → WATCH",
+      "createdAt": "2026-12-17T13:30:09.061Z",
+      "expiresAt": "2026-12-17T15:00:09.061Z"
+    },
+    {
+      "id": "plan-v6-1797514075552",
+      "version": 6,
+      "market": "FUTURES",
+      "direction": "SHORT",
+      "opportunityState": "BLOCKED",
+      "entryZone": {
+        "low": 665.55,
+        "high": 667.5,
+        "optimal": 666.52,
+        "structureBasis": "منطقة رفض هيكلي قرب VWAP / مقاومة 15m",
+        "distancePct": 0.05
+      },
+      "stopLoss": {
+        "price": 675.05,
+        "invalidationLevel": 673.1,
+        "atrBuffer": 1.95,
+        "distancePct": 1.28,
+        "basis": "أعلى قمة الهيكل ($673.10) + 0.45 ATR"
+      },
+      "targets": {
+        "tp1": 646.79,
+        "tp2": 594.3,
+        "tp3": 634.11,
+        "tp1Basis": "منطقة سيولة / دعم تالي",
+        "tp2Basis": "مستوى هيكلي أدنى / EQL",
+        "tp3Basis": "منطقة طلب كبرى (4H/1D)"
+      },
+      "riskReward": {
+        "rawRrTp1": 2.31,
+        "rawRrTp2": 8.47,
+        "rawRrTp3": 3.8,
+        "netRrTp1": 2.17,
+        "netRrTp2": 8.33,
+        "estimatedFeePct": 0.1,
+        "fundingCostPct": -0.0176,
+        "slippageBufferPct": 0.08,
+        "acceptable": true
+      },
+      "invalidationConditions": [
+        {
+          "label": "كسر مستوى إبطال الهيكل ($673.10)",
+          "triggered": false,
+          "detail": "إغلاق أعلى $673.10 يلغي فرضية المقاومة الهيكلية."
+        },
+        {
+          "label": "فشل تأكيد الاختراق (Fake Breakout)",
+          "triggered": false,
+          "detail": "مراقبة ثبات الإغلاق خارج مستوى السيولة."
+        },
+        {
+          "label": "تدهور تدفق السيولة (CVD & Whales)",
+          "triggered": true,
+          "detail": "تضارب أو تحول سلبي في تدفق Spot/Futures CVD."
+        },
+        {
+          "label": "تقادم الخطة أو توسع التقلب المفرط",
+          "triggered": false,
+          "detail": "صلاحية الخطة 90 دقيقة ما لم تتفعل عند منطقة الدخول."
+        }
+      ],
+      "tradeManagementRules": [
+        "تحقيق TP1 ($646.79): إغلاق 40% من المركز ونقل وقف الخسارة إلى نقطة الدخول (Breakeven).",
+        "تجاوز +2.0R: تفعيل قفل الربح المتحرك (+0.5R) وحماية المركز نحو TP2 ($594.30).",
+        "ضعف الزخم (هبوط ADX < 20 أو انعكاس Spot CVD): تقليص المخاطرة قبل الوصول للوقف.",
+        "خروج تحليلي مبكر فوراً عند تحقق أي من شروط الإبطال الهيكلية أعلاه."
+      ],
+      "manualDecisionNotice": "خطة تحليلية فقط — لا يتم إرسال أي أوامر تنفيذ تلقائية للمنصة وتحتاج قراراً يدوياً.",
+      "versionReason": "تحوّل الحالة: INVALIDATED → BLOCKED",
+      "createdAt": "2026-12-17T13:27:55.787Z",
+      "expiresAt": "2026-12-17T14:57:55.787Z"
+    },
+    {
+      "id": "plan-v5-1797514066822",
+      "version": 5,
+      "market": "FUTURES",
+      "direction": "SHORT",
+      "opportunityState": "INVALIDATED",
+      "entryZone": {
+        "low": 665.65,
+        "high": 667.6,
+        "optimal": 666.63,
+        "structureBasis": "منطقة رفض هيكلي قرب VWAP / مقاومة 15m",
+        "distancePct": 0.05
+      },
+      "stopLoss": {
+        "price": 675.05,
+        "invalidationLevel": 673.1,
+        "atrBuffer": 1.95,
+        "distancePct": 1.26,
+        "basis": "أعلى قمة الهيكل ($673.10) + 0.45 ATR"
+      },
+      "targets": {
+        "tp1": 646.79,
+        "tp2": 594.3,
+        "tp3": 634.63,
+        "tp1Basis": "منطقة سيولة / دعم تالي",
+        "tp2Basis": "مستوى هيكلي أدنى / EQL",
+        "tp3Basis": "منطقة طلب كبرى (4H/1D)"
+      },
+      "riskReward": {
+        "rawRrTp1": 2.36,
+        "rawRrTp2": 8.59,
+        "rawRrTp3": 3.8,
+        "netRrTp1": 2.22,
+        "netRrTp2": 8.45,
+        "estimatedFeePct": 0.1,
+        "fundingCostPct": -0.0176,
+        "slippageBufferPct": 0.08,
+        "acceptable": true
+      },
+      "invalidationConditions": [
+        {
+          "label": "كسر مستوى إبطال الهيكل ($673.10)",
+          "triggered": false,
+          "detail": "إغلاق أعلى $673.10 يلغي فرضية المقاومة الهيكلية."
+        },
+        {
+          "label": "فشل تأكيد الاختراق (Fake Breakout)",
+          "triggered": false,
+          "detail": "مراقبة ثبات الإغلاق خارج مستوى السيولة."
+        },
+        {
+          "label": "تدهور تدفق السيولة (CVD & Whales)",
+          "triggered": true,
+          "detail": "تضارب أو تحول سلبي في تدفق Spot/Futures CVD."
+        },
+        {
+          "label": "تقادم الخطة أو توسع التقلب المفرط",
+          "triggered": false,
+          "detail": "صلاحية الخطة 90 دقيقة ما لم تتفعل عند منطقة الدخول."
+        }
+      ],
+      "tradeManagementRules": [
+        "تحقيق TP1 ($646.79): إغلاق 40% من المركز ونقل وقف الخسارة إلى نقطة الدخول (Breakeven).",
+        "تجاوز +2.0R: تفعيل قفل الربح المتحرك (+0.5R) وحماية المركز نحو TP2 ($594.30).",
+        "ضعف الزخم (هبوط ADX < 20 أو انعكاس Spot CVD): تقليص المخاطرة قبل الوصول للوقف.",
+        "خروج تحليلي مبكر فوراً عند تحقق أي من شروط الإبطال الهيكلية أعلاه."
+      ],
+      "manualDecisionNotice": "خطة تحليلية فقط — لا يتم إرسال أي أوامر تنفيذ تلقائية للمنصة وتحتاج قراراً يدوياً.",
+      "versionReason": "تحوّل الحالة: EXPIRED → INVALIDATED",
+      "createdAt": "2026-12-17T13:27:48.983Z",
+      "expiresAt": "2026-12-17T14:57:48.983Z"
+    },
+    {
+      "id": "plan-v4-1797409949366",
+      "version": 4,
+      "market": "FUTURES",
+      "direction": "SHORT",
+      "opportunityState": "EXPIRED",
+      "entryZone": {
+        "low": 652.04,
+        "high": 665.04,
+        "optimal": 658.54,
+        "structureBasis": "منطقة Order Block بيعية (21:00)",
+        "distancePct": 6.41
+      },
+      "stopLoss": {
+        "price": 667.21,
+        "invalidationLevel": 665.04,
+        "atrBuffer": 2.17,
+        "distancePct": 1.32,
+        "basis": "أعلى قمة الهيكل ($665.04) + 0.45 ATR"
+      },
+      "targets": {
+        "tp1": 624.68,
+        "tp2": 612.77,
+        "tp3": 595.01,
+        "tp1Basis": "منطقة سيولة / دعم تالي",
+        "tp2Basis": "مستوى هيكلي أدنى / EQL",
+        "tp3Basis": "منطقة طلب كبرى (4H/1D)"
+      },
+      "riskReward": {
+        "rawRrTp1": 3.91,
+        "rawRrTp2": 5.28,
+        "rawRrTp3": 7.33,
+        "netRrTp1": 3.77,
+        "netRrTp2": 5.14,
+        "estimatedFeePct": 0.1,
+        "fundingCostPct": -0.0148,
+        "slippageBufferPct": 0.08,
+        "acceptable": true
+      },
+      "invalidationConditions": [
+        {
+          "label": "كسر مستوى إبطال الهيكل ($665.04)",
+          "triggered": false,
+          "detail": "إغلاق أعلى $665.04 يلغي فرضية المقاومة الهيكلية."
+        },
+        {
+          "label": "فشل تأكيد الاختراق (Fake Breakout)",
+          "triggered": false,
+          "detail": "مراقبة ثبات الإغلاق خارج مستوى السيولة."
+        },
+        {
+          "label": "تدهور تدفق السيولة (CVD & Whales)",
+          "triggered": false,
+          "detail": "التدفق لا يعاكس السيناريو حالياً."
+        },
+        {
+          "label": "تقادم الخطة أو توسع التقلب المفرط",
+          "triggered": true,
+          "detail": "صلاحية الخطة 90 دقيقة ما لم تتفعل عند منطقة الدخول."
+        }
+      ],
+      "tradeManagementRules": [
+        "تحقيق TP1 ($624.68): إغلاق 40% من المركز ونقل وقف الخسارة إلى نقطة الدخول (Breakeven).",
+        "تجاوز +2.0R: تفعيل قفل الربح المتحرك (+0.5R) وحماية المركز نحو TP2 ($612.77).",
+        "ضعف الزخم (هبوط ADX < 20 أو انعكاس Spot CVD): تقليص المخاطرة قبل الوصول للوقف.",
+        "خروج تحليلي مبكر فوراً عند تحقق أي من شروط الإبطال الهيكلية أعلاه."
+      ],
+      "manualDecisionNotice": "خطة تحليلية فقط — لا يتم إرسال أي أوامر تنفيذ تلقائية للمنصة وتحتاج قراراً يدوياً.",
+      "versionReason": "تحوّل الحالة: BLOCKED → EXPIRED",
+      "createdAt": "2026-12-16T08:32:31.570Z",
+      "expiresAt": "2026-12-16T10:02:31.570Z"
+    },
+    {
+      "id": "plan-v3-1797248055855",
+      "version": 3,
+      "market": "FUTURES",
+      "direction": "SHORT",
+      "opportunityState": "BLOCKED",
+      "entryZone": {
+        "low": 712.8,
+        "high": 719.09,
+        "optimal": 715.94,
+        "structureBasis": "منطقة Order Block بيعية (07:00)",
+        "distancePct": 0.64
+      },
+      "stopLoss": {
+        "price": 723.91,
+        "invalidationLevel": 721.67,
+        "atrBuffer": 2.24,
+        "distancePct": 1.11,
+        "basis": "أعلى قمة الهيكل ($721.67) + 0.45 ATR"
+      },
+      "targets": {
+        "tp1": 706.59,
+        "tp2": 689.04,
+        "tp3": 662.62,
+        "tp1Basis": "منطقة سيولة / دعم تالي",
+        "tp2Basis": "مستوى هيكلي أدنى / EQL",
+        "tp3Basis": "منطقة طلب كبرى (4H/1D)"
+      },
+      "riskReward": {
+        "rawRrTp1": 1.17,
+        "rawRrTp2": 3.38,
+        "rawRrTp3": 6.69,
+        "netRrTp1": 1.01,
+        "netRrTp2": 3.22,
+        "estimatedFeePct": 0.1,
+        "fundingCostPct": -0.02,
+        "slippageBufferPct": 0.08,
+        "acceptable": false
+      },
+      "invalidationConditions": [
+        {
+          "label": "كسر مستوى إبطال الهيكل ($721.67)",
+          "triggered": false,
+          "detail": "إغلاق أعلى $721.67 يلغي فرضية المقاومة الهيكلية."
+        },
+        {
+          "label": "فشل تأكيد الاختراق (Fake Breakout)",
+          "triggered": false,
+          "detail": "مراقبة ثبات الإغلاق خارج مستوى السيولة."
+        },
+        {
+          "label": "تدهور تدفق السيولة (CVD & Whales)",
+          "triggered": false,
+          "detail": "التدفق لا يعاكس السيناريو حالياً."
+        },
+        {
+          "label": "تقادم الخطة أو توسع التقلب المفرط",
+          "triggered": false,
+          "detail": "صلاحية الخطة 90 دقيقة ما لم تتفعل عند منطقة الدخول."
+        }
+      ],
+      "tradeManagementRules": [
+        "تحقيق TP1 ($706.59): إغلاق 40% من المركز ونقل وقف الخسارة إلى نقطة الدخول (Breakeven).",
+        "تجاوز +2.0R: تفعيل قفل الربح المتحرك (+0.5R) وحماية المركز نحو TP2 ($689.04).",
+        "ضعف الزخم (هبوط ADX < 20 أو انعكاس Spot CVD): تقليص المخاطرة قبل الوصول للوقف.",
+        "خروج تحليلي مبكر فوراً عند تحقق أي من شروط الإبطال الهيكلية أعلاه."
+      ],
+      "manualDecisionNotice": "خطة تحليلية فقط — لا يتم إرسال أي أوامر تنفيذ تلقائية للمنصة وتحتاج قراراً يدوياً.",
+      "versionReason": "تحوّل الحالة: EXPIRED → BLOCKED",
+      "createdAt": "2026-12-14T11:34:15.855Z",
+      "expiresAt": "2026-12-14T13:04:15.855Z"
+    },
+    {
+      "id": "plan-v2-1797247995718",
+      "version": 2,
+      "market": "FUTURES",
+      "direction": "SHORT",
+      "opportunityState": "EXPIRED",
+      "entryZone": {
+        "low": 712.8,
+        "high": 719.09,
+        "optimal": 715.94,
+        "structureBasis": "منطقة Order Block بيعية (07:00)",
+        "distancePct": 0.59
+      },
+      "stopLoss": {
+        "price": 723.91,
+        "invalidationLevel": 721.67,
+        "atrBuffer": 2.24,
+        "distancePct": 1.11,
+        "basis": "أعلى قمة الهيكل ($721.67) + 0.45 ATR"
+      },
+      "targets": {
+        "tp1": 706.59,
+        "tp2": 689.04,
+        "tp3": 662.62,
+        "tp1Basis": "منطقة سيولة / دعم تالي",
+        "tp2Basis": "مستوى هيكلي أدنى / EQL",
+        "tp3Basis": "منطقة طلب كبرى (4H/1D)"
+      },
+      "riskReward": {
+        "rawRrTp1": 1.17,
+        "rawRrTp2": 3.38,
+        "rawRrTp3": 6.69,
+        "netRrTp1": 1.01,
+        "netRrTp2": 3.22,
+        "estimatedFeePct": 0.1,
+        "fundingCostPct": -0.02,
+        "slippageBufferPct": 0.08,
+        "acceptable": false
+      },
+      "invalidationConditions": [
+        {
+          "label": "كسر مستوى إبطال الهيكل ($721.67)",
+          "triggered": false,
+          "detail": "إغلاق أعلى $721.67 يلغي فرضية المقاومة الهيكلية."
+        },
+        {
+          "label": "فشل تأكيد الاختراق (Fake Breakout)",
+          "triggered": false,
+          "detail": "مراقبة ثبات الإغلاق خارج مستوى السيولة."
+        },
+        {
+          "label": "تدهور تدفق السيولة (CVD & Whales)",
+          "triggered": false,
+          "detail": "التدفق لا يعاكس السيناريو حالياً."
+        },
+        {
+          "label": "تقادم الخطة أو توسع التقلب المفرط",
+          "triggered": true,
+          "detail": "صلاحية الخطة 90 دقيقة ما لم تتفعل عند منطقة الدخول."
+        }
+      ],
+      "tradeManagementRules": [
+        "تحقيق TP1 ($706.59): إغلاق 40% من المركز ونقل وقف الخسارة إلى نقطة الدخول (Breakeven).",
+        "تجاوز +2.0R: تفعيل قفل الربح المتحرك (+0.5R) وحماية المركز نحو TP2 ($689.04).",
+        "ضعف الزخم (هبوط ADX < 20 أو انعكاس Spot CVD): تقليص المخاطرة قبل الوصول للوقف.",
+        "خروج تحليلي مبكر فوراً عند تحقق أي من شروط الإبطال الهيكلية أعلاه."
+      ],
+      "manualDecisionNotice": "خطة تحليلية فقط — لا يتم إرسال أي أوامر تنفيذ تلقائية للمنصة وتحتاج قراراً يدوياً.",
+      "versionReason": "تحوّل الحالة: BLOCKED → EXPIRED",
+      "createdAt": "2026-12-14T11:33:15.718Z",
+      "expiresAt": "2026-12-14T13:03:15.718Z"
+    },
+    {
+      "id": "plan-v1-1797154103726",
+      "version": 1,
+      "market": "FUTURES",
+      "direction": "SHORT",
+      "opportunityState": "BLOCKED",
+      "entryZone": {
+        "low": 727.28,
+        "high": 729.13,
+        "optimal": 728.2,
+        "structureBasis": "منطقة رفض هيكلي قرب VWAP / مقاومة 15m",
+        "distancePct": 0.12
+      },
+      "stopLoss": {
+        "price": 740.32,
+        "invalidationLevel": 738.47,
+        "atrBuffer": 1.85,
+        "distancePct": 1.66,
+        "basis": "أعلى قمة الهيكل ($738.47) + 0.45 ATR"
+      },
+      "targets": {
+        "tp1": 712.8,
+        "tp2": 689.04,
+        "tp3": 662.62,
+        "tp1Basis": "منطقة سيولة / مقاومة تالية",
+        "tp2Basis": "مستوى هيكلي أعلى / EQH",
+        "tp3Basis": "منطقة عرض/طلب كبرى (4H/1D)"
+      },
+      "riskReward": {
+        "rawRrTp1": 1.27,
+        "rawRrTp2": 3.23,
+        "rawRrTp3": 5.41,
+        "netRrTp1": 1.16,
+        "netRrTp2": 3.12,
+        "estimatedFeePct": 0.1,
+        "fundingCostPct": -0.0076,
+        "slippageBufferPct": 0.08,
+        "acceptable": false
+      },
+      "invalidationConditions": [
+        {
+          "label": "كسر مستوى إبطال الهيكل ($738.47)",
+          "triggered": false,
+          "detail": "إغلاق أعلى $738.47 يلغي فرضية المقاومة الهيكلية."
+        },
+        {
+          "label": "فشل تأكيد الاختراق (Fake Breakout)",
+          "triggered": false,
+          "detail": "مراقبة ثبات الإغلاق خارج مستوى السيولة."
+        },
+        {
+          "label": "تدهور تدفق السيولة (CVD & Whales)",
+          "triggered": true,
+          "detail": "تضارب أو تحول سلبي في تدفق Spot/Futures CVD."
+        },
+        {
+          "label": "تقادم الخطة أو توسع التقلب المفرط",
+          "triggered": false,
+          "detail": "صلاحية الخطة 90 دقيقة ما لم تتفعل عند منطقة الدخول."
+        }
+      ],
+      "tradeManagementRules": [
+        "تحقيق TP1 ($712.80): إغلاق 40% من المركز ونقل وقف الخسارة إلى نقطة الدخول (Breakeven).",
+        "تجاوز +2.0R: تفعيل قفل الربح المتحرك (+0.5R) وحماية المركز نحو TP2 ($689.04).",
+        "ضعف الزخم (هبوط ADX < 20 أو انعكاس Spot CVD): تقليص المخاطرة قبل الوصول للوقف.",
+        "خروج تحليلي مبكر فوراً عند تحقق أي من شروط الإبطال الهيكلية أعلاه."
+      ],
+      "manualDecisionNotice": "خطة تحليلية فقط — لا يتم إرسال أي أوامر تنفيذ تلقائية للمنصة وتحتاج قراراً يدوياً.",
+      "versionReason": "إصدار الخطة التحليلية الأولى",
+      "createdAt": "2026-12-13T09:28:23.726Z",
+      "expiresAt": "2026-12-13T10:58:23.726Z"
+    }
+  ],
+  "trade_mode": "FAST",
+  "fast_min_score": 70,
+  "fast_risk_pct": 1,
+  "updated_at": "2026-12-20T22:27:09.284Z"
+}
